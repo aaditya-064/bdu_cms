@@ -51,9 +51,9 @@ router.get("/rates", allow(...viewers), feed.getRates);
 router.patch("/rates", allow(...management), feed.setRates);
 
 // Keep your existing Director-only formulation editing.
-router.get("/recipes", allow("DIRECTOR"), feed.listRecipes);
-router.post("/recipes", allow("DIRECTOR"), feed.createRecipe);
-router.get("/recipes/:id", allow("DIRECTOR"), feed.getRecipe);
-router.post("/recipes/:id/calculate", allow("DIRECTOR"), feed.saveCalculation);
+router.get("/recipes", allow(...management), feed.listRecipes);
+router.post("/recipes", allow(...management), feed.createRecipe);
+router.get("/recipes/:id", allow(...management), feed.getRecipe);
+router.post("/recipes/:id/calculate", allow(...management), feed.saveCalculation);
 
 export default router;
