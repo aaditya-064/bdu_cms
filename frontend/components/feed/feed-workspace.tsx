@@ -44,7 +44,7 @@ export function FeedWorkspace() {
       ? [{ id: "pl", label: "P/L sheets" }]
       : []),
 
-    ...(role === "DIRECTOR"
+    ...(role === "DIRECTOR" || role === "ADMIN"
       ? [{ id: "recipes", label: "Formulations & P/L" }]
       : []),
 
