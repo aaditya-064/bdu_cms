@@ -89,7 +89,7 @@ export function FeedWorkspace() {
         <FeedPLViewer />
       )}
 
-      {current === "recipes" && role === "DIRECTOR" && <FeedRecipes />}
+      {current === "recipes" &&  ["DIRECTOR", "ADMIN"].includes(role ?? "") && <FeedRecipes />}
 
       {current === "rates" && ["DIRECTOR", "ADMIN"].includes(role ?? "") && (
         <FeedRates />
