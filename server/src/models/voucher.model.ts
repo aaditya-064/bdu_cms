@@ -70,7 +70,7 @@ function voucherSchema() {
 
       paymentMethod: {
         type: String,
-        enum: ["CASH", "CHEQUE"],
+        enum: ["CASH", "CHEQUE", "IPS"],
         required: true,
       },
 

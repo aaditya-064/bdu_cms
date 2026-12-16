@@ -82,7 +82,8 @@ export function validateCosts(raw: Costs): Costs {
       "labour",
       "pricePerTon",
       "commission",
-    ].map((key) => [key, number(raw[key as keyof Costs], key)]),
+    ].map((key) =>
+       [key, number(raw[key as keyof Costs], key)]),
   ) as Costs;
   costs.firewood = number(raw.firewood ?? 0, "firewood");
   if (!Number.isInteger(costs.bags))

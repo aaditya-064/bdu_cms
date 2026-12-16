@@ -11,6 +11,7 @@ import feedRoutes from "./feed.routes";
 import rateList from "./rateList.routes";
 import documentPhotos from "./document-photo.routes";
 import { rasidRoutes, bharpaiRoutes } from "./voucher.routes";
+import requisitionRoutes from "./requisition.routes";
 
 const router = express.Router();
 
@@ -30,6 +31,7 @@ protectedModule("/feed", "Feed", feedRoutes);
 protectedModule("/feed-rates", "Feed rates", rateList);
 protectedModule("/rasid", "Rasid", rasidRoutes);
 protectedModule("/bharpai", "Bharpai", bharpaiRoutes);
+router.use("/requisitions", requisitionRoutes);
 
 // If auth.routes.ts contains protected user-management routes, add
 // auditModule("Users") AFTER authenticate() on those specific routes.

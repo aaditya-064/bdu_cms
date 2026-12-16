@@ -73,8 +73,12 @@ function readInput(body: Record<string, unknown>, kind: VoucherKind) {
 
   const paymentMethod = text("paymentMethod", true, 10);
 
-  if (paymentMethod !== "CASH" && paymentMethod !== "CHEQUE") {
-    throw new AppError("Select Cash or Cheque.", 400);
+  if (
+    paymentMethod !== "CASH" &&
+    paymentMethod !== "CHEQUE" &&
+    paymentMethod !== "IPS"
+  ) {
+    throw new AppError("Select Cash or Cheque or IPS.", 400);
   }
 
   return {
@@ -99,9 +103,11 @@ function readInput(body: Record<string, unknown>, kind: VoucherKind) {
 
     dayName: kind === "bharpai" ? text("dayName", true, 20) : "",
 
-    paymentMethod: paymentMethod as "CASH" | "CHEQUE",
+    paymentMethod: paymentMethod as "CASH" | "CHEQUE" | "IPS",
 
     chequeNo: paymentMethod === "CHEQUE" ? text("chequeNo", true, 50) : "",
+
+    ipsNo: paymentMethod === "IPS" ? text("ipsNo", true, 50) : "",
 
     amountPaisa,
     amountWords: amountInWords(amount),
