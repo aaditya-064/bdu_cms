@@ -53,7 +53,7 @@ function VoucherForm({
   onSaved: (record: Voucher) => void;
   onCancel: () => void;
 }) {
-  const [method, setMethod] = useState<"CASH" | "CHEQUE">(
+  const [method, setMethod] = useState<"CASH" | "CHEQUE" | "IPS">(
     record?.paymentMethod ?? "CASH",
   );
 
@@ -162,10 +162,9 @@ function VoucherForm({
       tole: value("tole"),
       purpose: value("purpose"),
       dayName: value("dayName"),
-
       paymentMethod: method,
       chequeNo: method === "CHEQUE" ? value("chequeNo") : "",
-
+      ipsNo: method === "IPS" ? value("ipsNo") : "",
       amount: value("amount"),
       amountWords: amountInWords(value("amount")),
       paidBy: value("paidBy"),
@@ -281,12 +280,13 @@ function VoucherForm({
           <select
             value={method}
             onChange={(event) =>
-              setMethod(event.target.value as "CASH" | "CHEQUE")
+              setMethod(event.target.value as "CASH" | "CHEQUE" | "IPS")
             }
             className={inputClass}
           >
             <option value="CASH">नगद / Cash</option>
             <option value="CHEQUE">चेक / Cheque</option>
+            <option value="IPS">IPS</option>
           </select>
         </label>
 
@@ -298,6 +298,18 @@ function VoucherForm({
               required
               maxLength={50}
               defaultValue={record?.chequeNo}
+              className={inputClass}
+            />
+          </label>
+        )}
+        {method === "IPS" && (
+          <label className="block text-sm font-medium">
+            IPS number *
+            <input
+              name="ipsNo"
+              required
+              maxLength={50}
+              defaultValue={record?.ipsNo}
               className={inputClass}
             />
           </label>

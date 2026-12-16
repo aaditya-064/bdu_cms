@@ -55,17 +55,17 @@ export const workspaceNavigation: NavigationItem[] = [
     icon: KeyIcon,
   },
   {
-    label: "Rasid",
-    href: "/rasid",
-    description: "Cash receipts and saved records",
+    label: "Workbook",
+    href: "/workbook",
+    description: "Working things of the company.",
     icon: DocumentTextIcon,
   },
-  {
-    label: "Bharpai",
-    href: "/bharpai",
-    description: "Payment acknowledgments and saved records",
-    icon: DocumentTextIcon,
-  },
+  // {
+  //   label: "Bharpai",
+  //   href: "/bharpai",
+  //   description: "Payment acknowledgments and saved records",
+  //   icon: DocumentTextIcon,
+  // },
   {
     label: "Audit Logs",
     href: "/audit-logs",

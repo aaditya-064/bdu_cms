@@ -10,8 +10,9 @@ export type VoucherInput = {
   tole: string;
   purpose: string;
   dayName: string;
-  paymentMethod: "CASH" | "CHEQUE";
+  paymentMethod: "CASH" | "CHEQUE" | "IPS";
   chequeNo: string;
+  ipsNo: string;
   amount: string;
   amountWords: string;
   paidBy: string;

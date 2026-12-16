@@ -262,8 +262,19 @@ export function VoucherPrint({
 
   const [year, month, day] = record.dateBs.split("/");
 
-  const payment =
-    record.paymentMethod === "CASH" ? "नगद" : `चेक नं. ${record.chequeNo}`;
+  // let payment =
+  //   record.paymentMethod === "CASH" ? "नगद" : `चेक नं. ${record.chequeNo}`;
+
+  let payment;
+
+  if (record.paymentMethod === "CASH") {
+    payment = "नगद";
+  } else if (record.paymentMethod === "CHEQUE") {
+    payment = `चेक नं. ${record.chequeNo}`;
+  } else if (record.paymentMethod === "IPS") {
+    console.log(record);
+    payment = `IPS नं. ${record.ipsNo}`;
+  }
 
   return (
     <div className="space-y-4">
